@@ -6,9 +6,9 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" })
 
 export const metadata: Metadata = {
-  title: "GPT Chat + Awesome Claude Code",
+  title: "CoGpt808",
   description:
-    "A ChatGPT-style AI assistant with the Awesome Claude Code directory of skills, agents, plugins, and tooling underneath.",
+    "CoGpt808, the bot from HiAi808 hub by xksh808dsh, with the Awesome Claude Code directory of skills, agents, plugins, and tooling underneath.",
 }
 
 export const viewport: Viewport = {

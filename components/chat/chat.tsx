@@ -33,7 +33,7 @@ export function Chat() {
     <section aria-label="Chat" className="flex h-svh flex-col">
       <header className="flex items-center justify-between px-4 py-3">
         <p className="text-lg font-semibold">
-          GPT <span className="font-normal text-muted-foreground">5.4 mini</span>
+          CoGpt808 <span className="font-normal text-muted-foreground">from HiAi808 hub</span>
         </p>
         <button
           type="button"
@@ -102,7 +102,7 @@ export function Chat() {
           <div className="mx-auto w-full max-w-3xl px-4 pb-3">
             <Composer onSubmit={send} onStop={stop} isBusy={isBusy} autoFocus />
             <p className="pt-2 text-center text-xs text-muted-foreground">
-              GPT can make mistakes. Check important info.
+              CoGpt808 can make mistakes. Check important info.
             </p>
           </div>
         </>

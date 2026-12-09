@@ -28,7 +28,7 @@ export function Composer({ onSubmit, onStop, isBusy, autoFocus }: ComposerProps)
       className="flex items-end gap-2 rounded-[var(--radius)] border bg-background p-2 pl-5 shadow-sm focus-within:shadow-md dark:bg-surface"
     >
       <label htmlFor="chat-input" className="sr-only">
-        Message GPT
+        Message CoGpt808
       </label>
       <textarea
         id="chat-input"
