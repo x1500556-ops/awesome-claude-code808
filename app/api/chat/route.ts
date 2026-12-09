@@ -56,6 +56,15 @@ export async function POST(req: Request) {
   })
 
   return createUIMessageStreamResponse({
-    stream: toUIMessageStream({ stream: result.stream }),
+    stream: toUIMessageStream({
+      stream: result.stream,
+      onError: (error) => {
+        console.error("Chat error:", error)
+        const message = error instanceof Error ? error.message : ""
+        return message.includes("AI Gateway")
+          ? message
+          : "The assistant is unavailable right now. Please try again."
+      },
+    }),
   })
 }
