@@ -25,7 +25,7 @@ function chatModel(): LanguageModel {
   const googleKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY
   if (googleKey) {
     const google = createGoogleGenerativeAI({ apiKey: googleKey })
-    return google("gemini-2.5-flash")
+    return google("gemini-3.5-flash-lite")
   }
   return "openai/gpt-5.4-mini"
 }
