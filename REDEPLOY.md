@@ -1,0 +1,1 @@
+Redeploy trigger: env vars GOOGLE_GENERATIVE_AI_API_KEY + COMPOSIO_API_KEY saved 2026-12-10 09:54 HST. This commit rebuilds production so CoGpt chat picks up its keys.
