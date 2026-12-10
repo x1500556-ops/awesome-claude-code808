@@ -8,7 +8,7 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrai
 export const metadata: Metadata = {
   title: "CoGpt808",
   description:
-    "CoGpt808, the bot from HiAi808 hub by xksh808dsh, with the Awesome Claude Code directory of skills, agents, plugins, and tooling underneath.",
+    "CoGpt808, the bot from HiAi808 hub by xksh808dsh, with every xksh808dsh product and the Awesome Claude Code directory under one roof.",
 }
 
 export const viewport: Viewport = {

@@ -33,7 +33,7 @@ export function ResourceDirectory({ resources }: { resources: Resource[] }) {
           </h2>
           <p className="max-w-2xl leading-relaxed text-pretty text-muted-foreground">
             A hand-picked collection of {resources.length} skills, agents, plugins, status lines, and developer tooling
-            for Claude Code. Ask the chat above for recommendations, or browse everything here.
+            for Claude Code. Ask CoGpt808 in the Chat tab for recommendations, or browse everything here.
           </p>
         </div>
 

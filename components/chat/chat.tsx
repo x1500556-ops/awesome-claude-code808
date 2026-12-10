@@ -1,19 +1,19 @@
 "use client"
 
 import { useChat } from "@ai-sdk/react"
-import { ArrowDown, SquarePen } from "lucide-react"
+import { SquarePen } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { Composer } from "./composer"
 import { ChatMessage } from "./chat-message"
 
 const SUGGESTIONS = [
+  "What free page can you build for my shop?",
+  "Show me your products",
   "Find me a good Claude Code status line",
-  "Explain React Server Components simply",
   "Which tools help Claude Code remember context?",
-  "Write a haiku about debugging at 3am",
 ]
 
-export function Chat() {
+export function Chat({ promptRequest }: { promptRequest?: { text: string; nonce: number } | null }) {
   const { messages, sendMessage, status, stop, setMessages, error, regenerate } = useChat()
   const scrollRef = useRef<HTMLDivElement>(null)
   const isBusy = status === "submitted" || status === "streaming"
@@ -29,9 +29,16 @@ export function Chat() {
     sendMessage({ text })
   }
 
+  const lastNonce = useRef(0)
+  useEffect(() => {
+    if (!promptRequest || promptRequest.nonce === lastNonce.current || isBusy) return
+    lastNonce.current = promptRequest.nonce
+    sendMessage({ text: promptRequest.text })
+  }, [promptRequest, isBusy, sendMessage])
+
   return (
-    <section aria-label="Chat" className="flex h-svh flex-col">
-      <header className="flex items-center justify-between px-4 py-3">
+    <section aria-label="Chat" className="flex min-h-0 flex-1 flex-col">
+      <header className="hidden items-center justify-between px-4 py-3 lg:flex">
         <p className="text-lg font-semibold">
           CoGpt808 <span className="font-normal text-muted-foreground">from HiAi808 hub</span>
         </p>
@@ -68,6 +75,16 @@ export function Chat() {
               </li>
             ))}
           </ul>
+          <button
+            type="button"
+            onClick={() => {
+              stop()
+              setMessages([])
+            }}
+            className="text-xs text-muted-foreground transition-colors hover:text-foreground lg:hidden"
+          >
+            New chat
+          </button>
         </div>
       ) : (
         <>
@@ -107,14 +124,6 @@ export function Chat() {
           </div>
         </>
       )}
-
-      <a
-        href="#directory"
-        className="mx-auto mb-3 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
-      >
-        Browse the Awesome Claude Code directory
-        <ArrowDown className="size-3.5" aria-hidden="true" />
-      </a>
     </section>
   )
 }
